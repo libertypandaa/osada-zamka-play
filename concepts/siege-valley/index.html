@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#253b32">
+  <meta name="description" content="Художественный концепт долины для «Осады замка»: два ракурса, две позиции и сравнение дистанций.">
+  <title>Долина Белой скалы — Осада замка</title>
+  <link rel="icon" href="assets/crest.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="assets/deck-far.webp" fetchpriority="high">
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body data-view="deck" data-distance="far" data-atmosphere="true">
+  <main class="atlas" aria-label="Концепт ландшафта">
+    <section class="scene" id="scene" aria-label="Художественные виды одной долины">
+      <img id="main-art" class="art" src="assets/deck-far.webp" width="1846" height="852" fetchpriority="high" alt="Вид с деревянного помоста за пушкой: зелёная долина, каменный мост через реку и светлый замок на скальном плато вдали.">
+      <div class="near-layer" id="near-layer" aria-hidden="true"><img id="near-art" class="art" width="1846" height="852" alt="" decoding="async"></div>
+      <div class="air" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+      <div class="edge-shade" aria-hidden="true"></div>
+      <div class="compare-label near-label" aria-hidden="true"><span>Ближняя позиция</span>100 м</div>
+      <div class="compare-label far-label" aria-hidden="true"><span>Дальняя позиция</span>180 м</div>
+      <div id="divider" class="divider" aria-hidden="true">
+        <div id="wipe-handle" class="wipe-handle" role="slider" tabindex="-1" aria-label="Граница сравнения дистанций" aria-valuemin="5" aria-valuemax="95" aria-valuenow="50" aria-valuetext="Ближняя позиция занимает 50 процентов кадра">
+          <svg viewBox="0 0 36 20" aria-hidden="true"><path d="m12 5-5 5 5 5m12-10 5 5-5 5M18 3v14"/></svg>
+        </div>
+      </div>
+    </section>
+
+    <header class="masthead ui">
+      <div class="wordmark"><img src="assets/crest.svg" alt="" width="34" height="40"><div><strong>ОСАДА ЗАМКА</strong><span>Атлас окружения</span></div></div>
+      <span class="edition"><span></span>Художественный концепт</span>
+    </header>
+
+    <div class="heading ui">
+      <p class="eyebrow">Зелёная долина · эскиз 01</p>
+      <h1>У Белой скалы</h1>
+      <p id="position-caption">С верхнего помоста <span>·</span> дальняя позиция</p>
+    </div>
+
+    <p class="portrait-hint ui">Поверните телефон — долина раскроется шире.</p>
+
+    <aside class="controls ui" aria-label="Настройка вида">
+      <div class="control-heading"><span>Точка обзора</span><span class="view-counter" id="view-counter">01 / 02</span></div>
+      <div class="view-row" role="group" aria-label="Ракурс долины">
+        <button type="button" class="view-card selected" data-view="deck" aria-pressed="true"><img src="assets/deck-thumb.webp" width="240" height="110" alt=""><span><small>I</small>С помоста</span><b aria-hidden="true">✓</b></button>
+        <button type="button" class="view-card" data-view="river" aria-pressed="false"><img src="assets/river-thumb.webp" width="240" height="110" alt=""><span><small>II</small>У переправы</span><b aria-hidden="true">✓</b></button>
+      </div>
+      <div class="bottom-row">
+        <div class="distance-control" role="group" aria-label="Условная дистанция до замка">
+          <button type="button" data-distance="near" aria-pressed="false"><span>Ближе</span><strong>100 <small>м</small></strong></button>
+          <button type="button" data-distance="far" class="selected" aria-pressed="true"><span>Дальше</span><strong>180 <small>м</small></strong></button>
+        </div>
+        <button type="button" id="compare" class="tool compare-tool" aria-pressed="false" title="Сравнить две дистанции (C)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M8 7H4v10h4m8-10h4v10h-4"/></svg><span>Сравнить</span></button>
+        <button type="button" id="atmosphere" class="tool compact selected" aria-pressed="true" aria-label="Лёгкая дымка" title="Лёгкая дымка (A)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h11c4 0 4-5 1-5M3 12h16M6 16h9c4 0 4 5 1 5"/></svg></button>
+        <button type="button" id="clean" class="tool compact" aria-label="Чистый вид: скрыть панель" title="Чистый вид (H)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V4h5m8 0h5v5M3 15v5h5m8 0h5v-5"/></svg></button>
+      </div>
+      <p class="control-note" id="control-note">Дистанции условные. Переключайте вид или смахните кадр.</p>
+    </aside>
+
+    <button type="button" id="restore" class="restore" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4zM4 14h16M9 14v5"/></svg>Панель</button>
+    <section class="rotate-screen" aria-labelledby="rotate-title">
+      <img src="assets/crest.svg" width="42" height="50" alt="">
+      <p class="rotate-brand">ОСАДА ЗАМКА <span>АТЛАС ОКРУЖЕНИЯ</span></p>
+      <div class="orientation-preview" aria-hidden="true"></div>
+      <svg class="turn-icon" viewBox="0 0 64 64" aria-hidden="true"><rect x="20" y="10" width="24" height="43" rx="5" transform="rotate(25 32 32)"/><path d="M7 27a25 25 0 0 1 28-20M7 27l-2-9m2 9 8-4m42 14a25 25 0 0 1-28 20m28-20 2 9m-2-9-8 4"/><path d="m28 45 5 2"/></svg>
+      <h2 id="rotate-title">Поверните устройство</h2>
+      <p class="rotate-copy">Здесь долине нужен простор.<br>Продолжим в горизонтальном положении.</p>
+      <span class="rotate-footnote">Художественный концепт · У Белой скалы</span>
+    </section>
+    <div class="scene-number ui" aria-hidden="true"><span>01</span><i></i><small>Одна долина. Две точки обзора.</small></div>
+    <div id="announcement" class="sr-only" role="status" aria-live="polite"></div>
+    <div id="load-error" class="load-error" role="alert" hidden>Не удалось открыть изображение. Проверьте, что папка assets находится рядом с index.html.</div>
+    <noscript><p class="load-error">Для переключения ракурсов включите JavaScript. Основной художественный вид доступен без него.</p></noscript>
+  </main>
+</body>
+</html>
